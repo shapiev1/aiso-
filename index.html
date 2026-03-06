@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Королевское Футуристическое Голосование</title>
+
+<!-- Дизайнерские шрифты -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========== БАЗОВЫЕ НАСТРОЙКИ ========== */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(ellipse at bottom, #0f0f1a, #020209);
+    color: #f5f5f5;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 680px;
+    margin: 40px auto;
+    background: rgba(18,18,30,0.9);
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 0 30px rgba(150, 100, 240, 0.6);
+}
+
+/* ========== HERO ========== */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #1c1c35, #0d0d18);
+}
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    margin: 0;
+    color: #d4af37;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(212,175,55,0.8);
+}
+.hero p {
+    font-size: 1.2rem;
+    margin: 16px 0 32px;
+    opacity: 0.85;
+    line-height: 1.4;
+}
+.hero .btn {
+    padding: 14px 34px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: linear-gradient(90deg,#7a4fff,#4f71ff);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 0 18px rgba(127,80,255,0.7);
+    transition: 0.3s ease;
+}
+.hero .btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 26px rgba(127,80,255,0.9);
+}
+
+/* ========== ВОПРОС И ОПЦИИ ========== */
+
+h2.question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    text-align: center;
+    margin-bottom: 24px;
+    color: #e5c56c;
+}
+
+.option {
+    margin-bottom: 26px;
+}
+.option-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    background: #14142f;
+    border: 2px solid #4f63ff;
+    color: #fff;
+    text-align: left;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+.option-btn:hover {
+    background: #1d1d45;
+    border-color: #906cff;
+}
+.option-btn:active {
+    transform: scale(0.98);
+}
+
+/* ========== ПРОГРЕСС БАРЫ ========== */
+
+.progress-bar {
+    margin-top: 8px;
+    position: relative;
+    width: 100%;
+    height: 26px;
+    background: #222;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: inset 0 0 8px rgba(80,80,120,0.6);
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#6e6eff,#8f4fff);
+    box-shadow: 0 0 16px rgba(143,79,255,0.8);
+    transition: width 1s ease-out;
+}
+.progress-percent {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 0 3px rgba(0,0,0,0.6);
+}
+.votes-count {
+    font-size: 0.87rem;
+    color: #aaa;
+    text-align: right;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.total {
+    margin-top: 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    text-align: center;
+    color: #d4af37;
+}
+
+/* ========== FOOTER ========== */
+
+footer {
+    margin-top: 50px;
+    padding: 22px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+
+@media (max-width: 600px) {
+    .hero h1 { font-size: 2.3rem; }
+    h2.question { font-size: 1.6rem; }
+}
+
+</style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>Голосование: Королевский Выбор</h1>
+    <p>Интерактивный luxury интерфейс с динамическими эффектами, свечениями и гибким дизайном.</p>
+</section>
+
+<div class="container">
+
+  <h2 class="question">Ну че в итоге, Урминцы, выдвигаем Мухаммада? Он из этого урма сделает Нью‑Йорк</h2>
+
+  <div class="option">
+    <button class="option-btn" data-index="0">Да, газ.</button>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+      <span class="progress-percent">0%</span>
+    </div>
+    <div class="votes-count">(0 голосов)</div>
+  </div>
+
+  <div class="option">
+    <button class="option-btn" data-index="1">Может Башира лучше?</button>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+      <span class="progress-percent">0%</span>
+    </div>
+    <div class="votes-count">(0 голосов)</div>
+  </div>
+
+  <div class="option">
+    <button class="option-btn" data-index="2">Давайте да Шейх‑Мухаммада уже запустим.</button>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+      <span class="progress-percent">0%</span>
+    </div>
+    <div class="votes-count">(0 голосов)</div>
+  </div>
+
+  <div class="total">Всего голосов: <span id="total">0</span></div>
+
+</div>
+
+<footer>
+  © 2026 All Rights Reserved — Luxury Futuristic Experience
+</footer>
+
+<script>
+// ========== ДИНАМИКА ГОЛОСОВ ==========
+
+let votes = [0, 0, 0];
+let totalVotes = 0;
+
+const optionBtns = document.querySelectorAll('.option-btn');
+const fills = document.querySelectorAll('.progress-fill');
+const percents = document.querySelectorAll('.progress-percent');
+const voteLabels = document.querySelectorAll('.votes-count');
+const totalLabel = document.getElementById('total');
+
+// Звуки при голосовании:
+const audio = new Audio('https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg');
+
+// Обновление интерфейса:
+function updateUI() {
+    totalVotes = votes.reduce((a,b)=>a+b, 0);
+    totalLabel.textContent = totalVotes;
+    votes.forEach((v, i) => {
+        let pct = totalVotes ? Math.floor((v/totalVotes)*100) : 0;
+        fills[i].style.width = pct + '%';
+        percents[i].textContent = pct + '%';
+        voteLabels[i].textContent = `(${v} голосов)`;
+    });
+}
+
+// Обработка клика:
+optionBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        let idx = +btn.getAttribute('data-index');
+        votes[idx]++;
+        audio.currentTime = 0;
+        audio.play();
+        updateUI();
+    });
+});
+
+// Начальное обновление
+updateUI();
+
+</script>
+</body>
+</html>
